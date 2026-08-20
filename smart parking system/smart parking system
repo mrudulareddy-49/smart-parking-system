@@ -1,0 +1,44 @@
+module smart_parking (
+    input  wire       clk,
+    input  wire       reset,
+    input  wire       car_entry,
+    input  wire       car_exit,
+    output reg  [2:0] available_slots,
+    output reg        parking_full,
+    output reg        entry_grant
+);
+
+parameter TOTAL_SLOTS = 5;
+
+always @(posedge clk) begin
+    if (reset) begin
+        available_slots <= TOTAL_SLOTS;
+        parking_full    <= 1'b0;
+        entry_grant     <= 1'b0;
+    end
+    else begin
+        entry_grant <= 1'b0;
+
+        // Car enters
+        if (car_entry && (available_slots > 0)) begin
+            available_slots <= available_slots - 1'b1;
+            entry_grant     <= 1'b1;
+        end
+
+        // Car exits
+        else if (car_exit && (available_slots < TOTAL_SLOTS)) begin
+            available_slots <= available_slots + 1'b1;
+        end
+
+        // Parking full indication
+        if (available_slots == 1)
+            parking_full <= car_entry && !car_exit;
+        else if (available_slots == 0)
+            parking_full <= 1'b1;
+        else
+            parking_full <= 1'b0;
+    end
+end
+
+endmodule
+

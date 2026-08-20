@@ -1,0 +1,205 @@
+# Smart Parking System using Verilog HDL
+
+## 📌 Project Description
+
+The Smart Parking System is a digital system designed using **Verilog HDL** to manage parking slots automatically.
+
+The system keeps track of available parking spaces when cars enter or leave the parking area.
+
+This project uses **5 parking slots** as an example.
+
+## 🎯 Objectives
+
+* Detect car entry and exit.
+* Maintain the number of available parking slots.
+* Provide an entry grant when a slot is available.
+* Indicate when the parking area is full.
+* Verify the design using a Verilog testbench and simulation.
+
+## ⚙️ Features
+
+* 5 parking slots
+* Automatic slot counting
+* Car entry detection
+* Car exit detection
+* Parking full indication
+* Entry permission signal
+* Synchronous digital design
+* Verilog HDL implementation
+* Simulation testbench
+
+## 🔌 Input Signals
+
+| Signal      | Description                         |
+| ----------- | ----------------------------------- |
+| `clk`       | Clock signal                        |
+| `reset`     | Resets the parking system           |
+| `car_entry` | Indicates that a car wants to enter |
+| `car_exit`  | Indicates that a car leaves         |
+
+## 🔌 Output Signals
+
+| Signal                 | Description                           |
+| ---------------------- | ------------------------------------- |
+| `available_slots[2:0]` | Number of available parking slots     |
+| `parking_full`         | Indicates that all slots are occupied |
+| `entry_grant`          | Allows entry when a slot is available |
+
+## 🧩 Block Diagram
+
+```text
+                  ┌──────────────────────┐
+                  │                      │
+      clk ───────►│                      │
+    reset ───────►│                      │
+  car_entry ─────►│  SMART PARKING       │────► Available Slots
+   car_exit ─────►│     CONTROLLER       │
+                  │                      │────► Parking Full
+                  │                      │
+                  └──────────────────────┘
+                              │
+                              └────────────► Entry Grant
+```
+
+## 🔄 Working Principle
+
+Initially, all **5 parking slots are available**.
+
+### When a car enters
+
+If at least one parking slot is available:
+
+```text
+Available Slots = Available Slots - 1
+```
+
+The `entry_grant` signal becomes `1`.
+
+### When a car exits
+
+The number of available slots increases:
+
+```text
+Available Slots = Available Slots + 1
+```
+
+### When parking is full
+
+When all slots are occupied:
+
+```text
+Available Slots = 0
+Parking Full = 1
+```
+
+A new car will not receive an entry grant.
+
+## 🧪 Testbench Operation
+
+The testbench performs the following operations:
+
+1. Reset the parking system.
+2. Verify that 5 slots are available.
+3. Simulate multiple car entries.
+4. Fill all 5 parking slots.
+5. Try another car entry when parking is full.
+6. Simulate a car exit.
+7. Simulate another car entering.
+8. Observe the outputs in the waveform.
+
+## 📊 Expected Simulation
+
+```text
+Initial:
+Available Slots = 5
+Parking Full    = 0
+
+Car 1 enters:
+Available Slots = 4
+
+Car 2 enters:
+Available Slots = 3
+
+Car 3 enters:
+Available Slots = 2
+
+Car 4 enters:
+Available Slots = 1
+
+Car 5 enters:
+Available Slots = 0
+Parking Full    = 1
+
+Another car tries to enter:
+Entry Grant = 0
+
+Car exits:
+Available Slots = 1
+Parking Full    = 0
+
+Another car enters:
+Available Slots = 0
+Parking Full    = 1
+```
+
+## 📈 Simulation Waveform
+
+The `simulation.png` file should contain the waveform showing:
+
+* Clock
+* Reset
+* Car Entry
+* Car Exit
+* Available Slots
+* Parking Full
+* Entry Grant
+
+## 🛠️ Tools Used
+
+* Verilog HDL
+* ModelSim / QuestaSim
+* Vivado
+* Icarus Verilog
+* EDA Playground
+
+## 📂 Project Files
+
+```text
+Smart-Parking-System/
+│
+├── README.md
+├── smart_parking.v
+├── smart_parking_tb.v
+└── simulation.png
+```
+
+## 🌐 Applications
+
+* Shopping malls
+* Apartment parking areas
+* Office parking
+* College parking
+* Smart city parking systems
+* Automated parking management
+
+## 🚀 Future Enhancements
+
+The project can be extended by adding:
+
+* Multiple parking levels
+* RFID-based vehicle identification
+* Automatic gate control
+* LCD display
+* Entry and exit sensors
+* Parking fee calculation
+* FPGA implementation
+
+## 👩‍💻 Author
+
+**ECE Student**
+
+## 📜 License
+
+This project is created for educational and academic purposes.
+
+
